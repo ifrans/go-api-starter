@@ -1,0 +1,11 @@
+.git
+.env*
+bin
+output
+reports
+*.log
+manifest/config/config.*.yaml
+hack
+!manifest/config/config.dev.yaml
+!manifest/config/config.test.yaml
+!manifest/config/config.prod.yaml

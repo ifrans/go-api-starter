@@ -1,0 +1,13 @@
+package router
+
+import (
+    "github.com/cloudwego/hertz/pkg/route"
+
+    "{{.Module}}/internal/module/{{.Name}}/handler"
+    "{{.Module}}/internal/module/{{.Name}}/service"
+)
+
+func RegisterRoutes(v1 *route.RouterGroup, svc service.Service) {
+    h:=handler.New(svc)
+    v1.Group("/{{.Name}}").POST("/detail",h.Detail)
+}

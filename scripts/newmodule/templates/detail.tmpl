@@ -1,0 +1,17 @@
+package service
+
+import (
+    "context"
+
+    dto "{{.Module}}/internal/data/dto/{{.Name}}"
+)
+
+type detailService struct{}
+
+func New() Service {return detailService{}}
+
+// 示例仅回显已校验的标识。发布前在这里接入业务规则与数据查询。
+func (detailService) Detail(ctx context.Context,publicID string)(*dto.DetailResponse,error){
+    if err:=ctx.Err(); err!=nil{return nil,err}
+    return &dto.DetailResponse{PublicID:publicID},nil
+}

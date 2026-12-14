@@ -1,0 +1,29 @@
+package handler
+
+import (
+    "context"
+    "strings"
+
+    "github.com/cloudwego/hertz/pkg/app"
+
+    "{{.Module}}/common/code"
+    "{{.Module}}/common/request"
+    "{{.Module}}/common/response"
+    dto "{{.Module}}/internal/data/dto/{{.Name}}"
+    "{{.Module}}/internal/module/{{.Name}}/service"
+)
+
+type Handler struct{svc service.Service}
+
+func New(svc service.Service)*Handler{return &Handler{svc:svc}}
+
+func (h *Handler) Detail(ctx context.Context,c *app.RequestContext){
+    p,err:=request.BindPlayload[dto.DetailRequest](c)
+    if err!=nil || strings.TrimSpace(p.Req.PublicID)==""{
+        response.Fail(ctx,c,code.InvalidPayload)
+        return
+    }
+    data,err:=h.svc.Detail(ctx,strings.TrimSpace(p.Req.PublicID))
+    if err!=nil{response.Fail(ctx,c,code.InternalError);return}
+    response.Success(ctx,c,data)
+}

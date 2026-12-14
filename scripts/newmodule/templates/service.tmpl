@@ -1,0 +1,11 @@
+package service
+
+import (
+    "context"
+
+    dto "{{.Module}}/internal/data/dto/{{.Name}}"
+)
+
+type Service interface {
+    Detail(ctx context.Context, publicID string) (*dto.DetailResponse, error)
+}

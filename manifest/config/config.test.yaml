@@ -1,0 +1,8 @@
+log:
+  level: warn
+database:
+  maxOpen: 5
+  maxIdle: 2
+redis:
+  poolSize: 5
+  maxIdle: 2

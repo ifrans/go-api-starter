@@ -1,0 +1,21 @@
+application:
+  server:
+    address: "127.0.0.1:8888"
+    requestTimeout: 10s
+    readTimeout: 15s
+    writeTimeout: 20s
+    shutdownTimeout: 15s
+log:
+  level: info
+  format: text
+database:
+  maxOpen: 20
+  maxIdle: 5
+  maxLifetime: 30m
+  maxIdleTime: 5m
+redis:
+  poolSize: 20
+  maxIdle: 5
+  timeout: 2s
+  prefix: api
+  ttl: 5m

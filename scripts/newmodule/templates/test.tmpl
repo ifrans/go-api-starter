@@ -1,0 +1,23 @@
+package router_test
+
+import (
+    "strings"
+    "testing"
+
+    "github.com/cloudwego/hertz/pkg/common/ut"
+
+    "{{.Module}}/internal/boot/config"
+    "{{.Module}}/internal/cmd"
+    "{{.Module}}/internal/infrastructure"
+)
+
+func TestDetail(t *testing.T){
+    h:=cmd.NewServer(config.Config{},infrastructure.Resources{})
+    for body,want:=range map[string]string{
+        `{"req":{"publicId":"demo-001"}}`:`"publicId":"demo-001"`,
+        `{"req":{}}`:`"code":1003`,
+    } {
+        w:=ut.PerformRequest(h.Engine,"POST","/api/v1/{{.Name}}/detail",&ut.Body{Body:strings.NewReader(body),Len:len(body)})
+        if w.Code!=200 || !strings.Contains(w.Body.String(),want){t.Fatalf("unexpected response: %d %s",w.Code,w.Body)}
+    }
+}

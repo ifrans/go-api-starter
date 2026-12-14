@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: Go API Starter
+  version: 1.0.0
+  description: 健康检查与就绪检查均为公开接口。
+servers:
+  - url: http://127.0.0.1:8888
+paths:
+  /ping:
+    get:
+      summary: 进程存活
+      responses:
+        '200':
+          $ref: '#/components/responses/Healthy'
+  /ready:
+    get:
+      summary: 检查已配置的 PostgreSQL 和 Redis 连接
+      responses:
+        '200':
+          $ref: '#/components/responses/Healthy'
+        '503':
+          $ref: '#/components/responses/Error'
+components:
+  schemas:
+    Response:
+      type: object
+      required: [code, message, data, timestamp, traceID]
+      properties:
+        code: {type: integer}
+        message: {type: string}
+        data: {type: object, nullable: true}
+        timestamp: {type: integer, format: int64}
+        traceID: {type: string}
+  responses:
+    Healthy:
+      description: data.status 为 ok
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Response'
+    Error:
+      description: 请求失败，data 为 null，traceID 与 X-Trace-ID 一致
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Response'
