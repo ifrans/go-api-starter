@@ -3,9 +3,11 @@
 .github/workflows/check.yml
 .gitignore
 .starter-version
+AGENTS.en.md
 AGENTS.md
 Dockerfile
 Makefile
+README.en.md
 README.md
 common/code/code.go
 common/errcode/error.go
@@ -15,8 +17,11 @@ common/pagination/page_test.go
 common/request/envelope.go
 common/request/envelope_test.go
 common/response/response.go
+docs/architecture.en.md
 docs/architecture.md
+docs/collaboration.en.md
 docs/collaboration.md
+docs/openapi.en.yaml
 docs/openapi.yaml
 go.mod
 go.sum
@@ -25,6 +30,7 @@ internal/boot/config/config_test.go
 internal/boot/init.go
 internal/boot/init_test.go
 internal/cmd/cmd.go
+internal/data/dao/README.en.md
 internal/data/dao/README.md
 internal/data/dao/internal/.gitkeep
 internal/data/dto/.gitkeep

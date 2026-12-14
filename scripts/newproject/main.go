@@ -86,12 +86,16 @@ func generate(name, dest string) error {
 			b = bytes.Replace(b, []byte("module "+old), []byte("module "+name), 1)
 		case strings.HasSuffix(path, ".go"):
 			b = bytes.ReplaceAll(b, []byte(`"`+old+"/"), []byte(`"`+name+"/"))
-		case path == "README.md":
-			_, body, ok := bytes.Cut(b, []byte("<!-- application -->\n"))
-			if !ok {
-				return fmt.Errorf("README.md 缺少应用说明分隔标记")
+		case path == "README.md" || path == "README.en.md":
+			_, content, _ := bytes.Cut(b, []byte("\n"))
+			header, starter, startOK := bytes.Cut(content, []byte("<!-- starter -->\n"))
+			_, body, endOK := bytes.Cut(starter, []byte("<!-- application -->\n"))
+			if !startOK || !endOK {
+				return fmt.Errorf("%s 缺少模板说明分隔标记", path)
 			}
-			b = append([]byte("# "+name+"\n"), body...)
+			b = append([]byte("# "+name+"\n"), bytes.TrimRight(header, "\n")...)
+			b = append(b, '\n')
+			b = append(b, body...)
 		}
 		sources[path] = b
 	}

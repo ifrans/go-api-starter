@@ -35,11 +35,17 @@ func TestGenerate(t *testing.T) {
 		t.Fatal("new project must have a clean module registry")
 	}
 	for path, want := range map[string]string{
-		"go.mod":           "module " + name + "\n",
-		"README.md":        "# " + name + "\n",
-		"AGENTS.md":        "internal/router/modules.go",
-		".starter-version": ".",
-		"main.go":          name + "/internal/boot",
+		"go.mod":                         "module " + name + "\n",
+		"README.md":                      "# " + name + "\n\n**简体中文** · [English](README.en.md)",
+		"README.en.md":                   "# " + name + "\n\n[简体中文](README.md)",
+		"AGENTS.en.md":                   "docs/collaboration.en.md",
+		"docs/architecture.en.md":        "openapi.en.yaml",
+		"docs/collaboration.en.md":       "collaboration.md",
+		"docs/openapi.en.yaml":           "/ready:",
+		"internal/data/dao/README.en.md": "docs/architecture.en.md",
+		"AGENTS.md":                      "internal/router/modules.go",
+		".starter-version":               ".",
+		"main.go":                        name + "/internal/boot",
 		"scripts/newmodule/templates/detail.tmpl": "{{.Module}}/internal/data/dto/",
 	} {
 		b, err := os.ReadFile(filepath.Join(dest, path))
@@ -52,7 +58,7 @@ func TestGenerate(t *testing.T) {
 			t.Fatalf("unexpected %s", path)
 		}
 	}
-	for _, path := range []string{"Makefile", ".github/workflows/check.yml", "README.md"} {
+	for _, path := range []string{"Makefile", ".github/workflows/check.yml", "README.md", "README.en.md"} {
 		b, err := os.ReadFile(filepath.Join(dest, path))
 		if err != nil || strings.Contains(string(b), "scripts/newproject") || strings.Contains(string(b), "smoke") {
 			t.Fatalf("template-only references in %s (%v)", path, err)

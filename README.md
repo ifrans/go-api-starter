@@ -1,5 +1,8 @@
 # Go API Starter
 
+**简体中文** · [English](README.en.md)
+
+<!-- starter -->
 使用 Go、Hertz 和 GoFrame 的 API 脚手架。创建项目时指定新的 Go 模块路径和一个尚不存在的目录，父目录须已存在。
 
 ```sh
@@ -39,7 +42,7 @@ make check
 make build
 ```
 
-模块名以小写字母开头，可含数字和下划线，已有目录不会被覆盖。生成器创建 DTO、Handler、Service、路由及测试。生成的 detail 接口只校验并回显 publicId。发布前请接入业务逻辑、权限控制和错误映射，并更新 OpenAPI。
+模块名以小写字母开头，可含数字和下划线，已有目录不会被覆盖。生成器创建 DTO、Handler、Service、路由及测试。生成的 detail 接口只校验并回显 publicId。发布前请接入业务逻辑、权限控制和错误映射，并更新中英文 OpenAPI。
 
 | 命令 | 用途 |
 |---|---|

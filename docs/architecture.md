@@ -1,12 +1,14 @@
 # 架构与开发约定
 
+**简体中文** · [English](architecture.en.md)
+
 ## 目录职责
 
 ```text
 main.go                       初始化并启动 HTTP 服务
 common/                       请求、响应、业务异常、国际化与分页
 internal/
-  boot/                       读取 .env 和 GoFrame 配置
+  boot/                       读取 .env 和 YAML 配置
   infrastructure/             管理可选的 PostgreSQL 与 Redis 连接
   cmd/                        构建 Hertz 服务
   router/                     注册公共路由，组装模块服务
@@ -42,7 +44,7 @@ scripts/newmodule/            业务模块生成器
 - JSON 字段使用 camelCase。公开标识使用 publicId，数据库关系可使用内部数字主键。
 - 响应字段为 code、message、data、timestamp 和 traceID。时间使用 Unix 秒，请求标识与响应头 X-Trace-ID 一致。
 - 分页先调用 `pagination.Request.Normalize`。页码和每页条数缺省或为 0 时分别取 1 和 20。最大页码 1000000，每页最多 100 条。
-- 新增业务码时同步维护 common/code、common/i18n 和相关测试。接口变化需同步更新 [OpenAPI](openapi.yaml)。
+- 新增业务码时同步维护 common/code、common/i18n 和相关测试。接口变化需同步更新[中文 OpenAPI](openapi.yaml) 和[英文 OpenAPI](openapi.en.yaml)。
 
 | HTTP | code | 含义 |
 |---|---|---|

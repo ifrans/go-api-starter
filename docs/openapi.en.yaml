@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: Go API Starter
+  version: 1.0.0
+  description: The liveness and readiness endpoints are public.
+servers:
+  - url: http://127.0.0.1:8888
+paths:
+  /ping:
+    get:
+      summary: Check whether the process is alive
+      responses:
+        '200':
+          $ref: '#/components/responses/Healthy'
+  /ready:
+    get:
+      summary: Check configured PostgreSQL and Redis connections
+      responses:
+        '200':
+          $ref: '#/components/responses/Healthy'
+        '503':
+          $ref: '#/components/responses/Error'
+components:
+  schemas:
+    Response:
+      type: object
+      required: [code, message, data, timestamp, traceID]
+      properties:
+        code: {type: integer}
+        message: {type: string}
+        data: {type: object, nullable: true}
+        timestamp: {type: integer, format: int64}
+        traceID: {type: string}
+  responses:
+    Healthy:
+      description: data.status is ok
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Response'
+    Error:
+      description: The request failed. data is null and traceID matches X-Trace-ID.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Response'
